@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <script>
 try {
@@ -113,6 +113,32 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
 }
 
 </style>
+<link rel="icon" type="image/png" sizes="128x128" href="./favicon.png">
+<style>
+/* Circular portrait and emblem */
+.portrait-frame, .portrait-img, .portrait-border-inner, .portrait-border-outer { border-radius:50%; }
+.portrait-img { aspect-ratio:1; object-fit:cover; object-position:center; }
+.portrait-accent { display:none; }
+.nav-brand { display:flex; align-items:center; gap:.65rem; min-width:0; }
+.nav-emblem { width:32px; height:32px; border-radius:50%; flex:none; }
+html[dir="rtl"] #mainNav, html[dir="rtl"] .nav-mobile-menu,
+html[dir="rtl"] .section-index { direction:rtl; }
+html[dir="rtl"] .nav-popover { left:auto; right:0; }
+html[dir="rtl"] .nav-group summary::after { margin-left:0; margin-right:.45rem; }
+html[dir="rtl"] body.fa :is(.cert-card,.cert-tags,.edu-card,.exp-head,.hero-actions,.skill-row,.edu-chips,.lang-row,.contact-actions,footer) {
+  flex-direction:row;
+}
+html[dir="rtl"] .section-tabs { direction:rtl; }
+html[data-theme="light"] .bg-fx-circuit {
+  opacity:.95;
+  filter:brightness(.52) saturate(1.7) contrast(1.2);
+}
+.lang-toggle button[data-german-button].active { color:var(--gold); }
+@media(prefers-reduced-motion:reduce) {
+  .portrait-frame, .portrait-accent { animation:none; }
+}
+
+</style>
 </head>
 <body>
 <div class="bg-fx" id="bgFx" aria-hidden="true">
@@ -131,12 +157,12 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
 </div>
 
 <nav id="mainNav" aria-label="Main navigation">
-  <a href="#hero" class="nav-mark" id="nav-mark-text">Saman Momenin</a>
+  <div class="nav-brand"><img class="nav-emblem" src="./favicon.png" alt="" width="32" height="32"><a href="#hero" class="nav-mark" id="nav-mark-text">Saman Momenin</a></div>
   <div class="nav-right">
     <div class="nav-links">
       <a href="#about">About</a>
       <details class="nav-group">
-        <summary data-en="CV" data-fa="رزومه">CV</summary>
+        <summary data-en="CV" data-fa="رزومه" data-de="Lebenslauf">CV</summary>
         <div class="nav-popover">
           <a href="#experience">Experience</a>
           <a href="#education">Education</a>
@@ -145,7 +171,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
         </div>
       </details>
       <details class="nav-group">
-        <summary data-en="Work" data-fa="آثار">Work</summary>
+        <summary data-en="Work" data-fa="آثار" data-de="Arbeiten">Work</summary>
         <div class="nav-popover">
           <a href="#projects">Projects</a>
           <a href="#portfolio">Portfolio</a>
@@ -156,7 +182,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
     <div class="nav-tools">
       <div class="lang-toggle" aria-label="Language">
         <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
-        <button id="btn-fa" onclick="setLang('fa')">فا</button>
+        <button id="btn-fa" onclick="setLang('fa')">فا</button><button type="button" data-german-button onclick="setLang('de')">DE</button>
       </div>
       <button class="theme-switch" type="button" data-theme-toggle>Light mode</button>
     </div>
@@ -179,7 +205,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   <div class="mobile-tools">
     <div class="lang-toggle" aria-label="Language">
       <button id="btn-en-m" class="active" onclick="setLang('en');closeMobileMenu()">EN</button>
-      <button id="btn-fa-m" onclick="setLang('fa');closeMobileMenu()">فا</button>
+      <button id="btn-fa-m" onclick="setLang('fa');closeMobileMenu()">فا</button><button type="button" data-german-button onclick="setLang('de');closeMobileMenu()">DE</button>
     </div>
     <button class="theme-switch" type="button" data-theme-toggle>Light mode</button>
   </div>
@@ -234,7 +260,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
 
 <!-- ABOUT -->
 <div class="divider"></div>
-<nav class="section-index" aria-label="Page sections"><div class="section-tabs"><a href="#about" data-en="About" data-fa="درباره من">About</a><a href="#experience" data-en="Experience" data-fa="تجربه">Experience</a><a href="#education" data-en="Education" data-fa="تحصیلات">Education</a><a href="#skills" data-en="Skills" data-fa="مهارت‌ها">Skills</a><a href="#strengths" data-en="Strengths" data-fa="توانمندی‌ها">Strengths</a><a href="#certificates" data-en="Certificates" data-fa="گواهینامه‌ها">Certificates</a><a href="#portfolio" data-en="Portfolio" data-fa="پورفولیو">Portfolio</a><a href="#projects" data-en="Projects" data-fa="پروژه‌ها">Projects</a><a href="#contact" data-en="Contact" data-fa="تماس">Contact</a></div></nav>
+<nav class="section-index" aria-label="Page sections"><div class="section-tabs"><a href="#about" data-en="About" data-fa="درباره من" data-de="Über mich">About</a><a href="#experience" data-en="Experience" data-fa="تجربه" data-de="Berufserfahrung">Experience</a><a href="#education" data-en="Education" data-fa="تحصیلات" data-de="Ausbildung">Education</a><a href="#skills" data-en="Skills" data-fa="مهارت‌ها" data-de="Fähigkeiten">Skills</a><a href="#strengths" data-en="Strengths" data-fa="توانمندی‌ها" data-de="Kompetenzen">Strengths</a><a href="#certificates" data-en="Certificates" data-fa="گواهینامه‌ها" data-de="Zertifikate">Certificates</a><a href="#portfolio" data-en="Portfolio" data-fa="پورفولیو" data-de="Portfolio">Portfolio</a><a href="#projects" data-en="Projects" data-fa="پروژه‌ها" data-de="Projekte">Projects</a><a href="#contact" data-en="Contact" data-fa="تماس" data-de="Kontakt">Contact</a></div></nav>
 <section class="section" id="about"><p class="section-tag">About</p><h2 class="section-heading">About <em>Me</em></h2><div class="about-grid"><div><div class="about-body"><p>I'm an Electrical Engineering graduate with practical experience in circuit design, simulation and prototyping. I earned <strong>20/20</strong> on both my final project and my research and design internship evaluation at <strong>IPCO</strong>.</p><p>I'm interested in electronics, embedded systems and technological development, and I aim to deepen my technical knowledge through postgraduate studies.</p></div><div class="lang-row"><span class="lang-tag">Persian — Native</span><span class="lang-tag">English — C1 · IELTS 8.0 (18 Nov 2026)</span><span class="lang-tag">German — B2 · ÖSD (15 Nov 2026)</span></div></div><div class="scores-grid"><div class="score-card"><span class="score-num">20/20</span><div class="score-desc">B.Sc. Final Project</div></div><div class="score-card"><span class="score-num">20/20</span><div class="score-desc">Internship Evaluation</div></div><div class="score-card"><span class="score-num">8.0</span><div class="score-desc">IELTS Academic</div></div><div class="score-card"><span class="score-num">B2</span><div class="score-desc">German</div></div></div></div></section>
 
 <!-- EXPERIENCE -->
@@ -573,7 +599,7 @@ document.addEventListener('DOMContentLoaded', function () {
     root.dataset.theme = theme;
     document.querySelectorAll('[data-theme-toggle]').forEach(function (button) {
       const fa = root.lang === 'fa';
-      const next = theme === 'light' ? (fa ? 'حالت تیره' : 'Dark mode') : (fa ? 'حالت روشن' : 'Light mode');
+      const next = root.lang === 'de' ? (theme === 'light' ? 'Dunkelmodus' : 'Hellmodus') : (theme === 'light' ? (fa ? 'حالت تیره' : 'Dark mode') : (fa ? 'حالت روشن' : 'Light mode'));
       button.textContent = next;
       button.setAttribute('aria-label', next);
     });
@@ -645,16 +671,182 @@ document.addEventListener('DOMContentLoaded', function () {
   function updateLabels() {
     const fa = root.lang === 'fa';
     document.querySelectorAll('[data-en][data-fa]').forEach(function (el) {
-      el.textContent = fa ? el.dataset.fa : el.dataset.en;
+      el.textContent = root.lang === 'de' ? (el.dataset.de || el.dataset.en) : (fa ? el.dataset.fa : el.dataset.en);
     });
     document.querySelectorAll('[data-theme-toggle]').forEach(function (button) {
-      const next = root.dataset.theme === 'light' ? (fa ? 'حالت تیره' : 'Dark mode') : (fa ? 'حالت روشن' : 'Light mode');
+      const next = root.lang === 'de' ? (root.dataset.theme === 'light' ? 'Dunkelmodus' : 'Hellmodus') : (root.dataset.theme === 'light' ? (fa ? 'حالت تیره' : 'Dark mode') : (fa ? 'حالت روشن' : 'Light mode'));
       button.textContent = next;
       button.setAttribute('aria-label', next);
     });
   }
   new MutationObserver(updateLabels).observe(root, {attributes:true, attributeFilter:['lang']});
   updateLabels();
+})();
+
+</script>
+<script>
+// German CV and complete language switching
+(function () {
+  const previousSetLang = window.setLang;
+  const initialLanguage = (function () {
+    try { return localStorage.getItem('samanLang') || 'en'; } catch (_) { return 'en'; }
+  })();
+  const section = (tag, title, body) =>
+    '<p class="section-tag">'+tag+'</p><h2 class="section-heading">'+title+'</h2>'+body;
+  const skillGroup = (title, rows) => '<div class="skill-group"><div class="skill-group-name">'+title+'</div>'+
+    rows.map(([name, level, cls]) => '<div class="skill-row"><span class="skill-name">'+name+
+      '</span><span class="skill-lvl '+cls+'">'+level+'</span></div>').join('')+'</div>';
+  const germanSections = {
+    about: section('Über mich','Mein <em>Profil</em>',
+      '<div class="about-grid"><div><div class="about-body"><p>Ich bin Absolvent der Elektrotechnik und habe praktische Erfahrung in der Schaltungsentwicklung, Simulation und Prototypenfertigung. Für mein Abschlussprojekt und mein Forschungs- und Designpraktikum bei <strong>IPCO</strong> erhielt ich jeweils <strong>20/20</strong>.</p><p>Ich interessiere mich für Elektronik, eingebettete Systeme und technologische Entwicklung. Durch ein weiterführendes Studium möchte ich meine technischen Kenntnisse vertiefen.</p></div><div class="lang-row"><span class="lang-tag">Persisch — Muttersprache</span><span class="lang-tag">Englisch — C1 · IELTS 8.0 (18. Nov. 2026)</span><span class="lang-tag">Deutsch — B2 · ÖSD (15. Nov. 2026)</span></div></div>'+
+      '<div class="scores-grid">'+[['20/20','Bachelor-Abschlussprojekt'],['20/20','Praktikumsbewertung'],['8.0','IELTS Academic'],['B2','Deutsch']].map(([v,l])=>'<div class="score-card"><span class="score-num">'+v+'</span><div class="score-desc">'+l+'</div></div>').join('')+'</div></div>'),
+    experience: section('Berufserfahrung','Meine <em>Praxis</em>',
+      '<div class="exp-block"><div class="exp-head"><div class="exp-role">Praktikant für Forschung und Design</div><div class="exp-date">18. Aug. – 25. Dez. 2024</div></div><div class="exp-company">IPCO — Iran Khodro Powertrain Co. · Teheran, Iran</div><ul class="exp-list">'+
+      ['Elektronische Bauteile recherchiert und Datenblätter auf Spezifikationen und Schaltungskompatibilität geprüft.','Bei der Auswahl von Bauteilen anhand elektrischer Nennwerte und Projektanforderungen mitgewirkt.','Elektronische Bauteile auf Leiterplatten montiert und gelötet.','Schaltungsentwürfe überprüft und ihre Funktion durch Simulation und praktische Tests bewertet.','Praktikumsbewertung: <strong>20/20</strong>.'].map(x=>'<li>'+x+'</li>').join('')+'</ul></div>'),
+    education: section('Ausbildung','Studium und <em>Sprachen</em>',
+      '<div class="edu-stack"><div class="edu-card"><div><div class="edu-degree">B.Sc. Elektrotechnik</div><div class="edu-school">Islamische Azad-Universität, Zweigstelle Südteheran — Teheran</div><div class="edu-chips"><span class="edu-chip">23. Sept. 2019 – 3. Feb. 2025</span><span class="edu-chip">Abschlussprojekt: 20/20</span></div></div></div><div class="edu-card"><div><div class="edu-degree">Deutschstudien</div><div class="edu-school">Goethe-Institut Teheran (2024) · Privatunterricht (seit 2025)</div><div class="edu-chips"><span class="edu-chip">Apr. 2024 – heute</span><span class="edu-chip">ÖSD B2</span></div></div></div></div>'),
+    skills: section('Fähigkeiten','Technische <em>Kenntnisse</em>',
+      '<div class="skills-grid">'+
+      skillGroup('Schaltungsdesign und Simulation',[['Proteus Professional 8','Fortgeschritten','lvl-adv'],['Schaltplanentwurf und -interpretation','Grundkenntnisse','lvl-elem'],['EPLAN','Grundkenntnisse','lvl-elem'],['FPGA-Design mit Xilinx Vivado','Anfänger','lvl-basic']])+
+      skillGroup('Programmierung und Entwicklung',[['Python','Grundkenntnisse','lvl-elem'],['C','Anfänger','lvl-basic'],['Visual Studio / Visual Studio Code','Grundkenntnisse','lvl-elem'],['Arduino / Arduino IDE','Anfänger','lvl-basic']])+
+      skillGroup('Hardware und Labor',[['Löten und Bauteilhandhabung','Mittelstufe','lvl-prof'],['Bedienung von Oszilloskopen','Mittelstufe','lvl-prof'],['Digitalmultimeter','Grundkenntnisse','lvl-elem'],['Technische Recherche','Mittelstufe','lvl-prof']])+'</div>')
+  };
+  const strengthRows = [
+    ['Schaltungssimulation','Den LED-Controller in Proteus Professional 8 entworfen und simuliert.'],
+    ['Hardware-Prototypen','Einen Arduino-basierten Prototyp aufgebaut und getestet.'],
+    ['Bauteilrecherche','Datenblätter geprüft und bei der Bauteilauswahl bei IPCO mitgewirkt.'],
+    ['Funktionstests','Schaltungen durch Simulation und praktische Tests bewertet.']
+  ];
+  const strengths = section('Kompetenzen','Meine <em>Stärken</em>', '<div class="strengths-grid">'+strengthRows.map(([a,b])=>
+    '<div class="strength"><div class="strength-title">'+a+'</div><div class="strength-body">'+b+'</div></div>').join('')+'</div>');
+  const germanText = [
+    ['.nav-mark','Saman Momenin'], ['.hero-eyebrow','Elektrotechnik-Absolvent · Teheran, Iran'],
+    ['.hero-title','Elektrotechnik-Absolvent'],
+    ['.hero-desc','Schaltungsentwurf, Simulation und Hardware-Prototypen – vom Schaltplan bis zum praktischen Test.'],
+    ['.hero-stat:nth-child(1) .hero-stat-label','Bachelor-Abschlussprojekt'],
+    ['.hero-stat:nth-child(2) .hero-stat-label','Praktikumsbewertung'],
+    ['.hero-stat:nth-child(3) .hero-stat-label','Sprachen'],
+    ['.btn-primary[href="#projects"]','Arbeiten ansehen'], ['.btn-outline[href="#contact"]','Kontakt aufnehmen'],
+    ['.scroll-cue span','Scrollen'],
+    ['#certificates .section-tag','Zertifikate'], ['#certificates .section-heading','Kurse und Nachweise'],
+    ['#portfolio .section-tag','Künstlerisches Portfolio'], ['#portfolio .section-heading','Fotografie'],
+    ['.portfolio-intro','Eine Auswahl meiner Fotografien.'],
+    ['#projects .section-tag','Projekte'], ['#proj-tag','Projekte'], ['#proj-heading','Technische Projekte'],
+    ['#proj1-status','Abgeschlossen · 2024'], ['#proj1-title','LED-Controller für Reaktionszeittraining'],
+    ['#proj1-role','Bachelor-Abschlussprojekt'],
+    ['#proj1-desc','Ein interaktives Trainingsgerät für Reaktionszeiten mit Arduino UNO, LEDs und Drucktastern entwickelt. Die Schaltung in Proteus Professional 8 entworfen und simuliert, die Hardware mit Arduino-Software integriert und Funktionstests sowie schrittweise Fehlersuche mit KI-gestützter Programmierunterstützung durchgeführt. Der Prototyp wurde an realer Hardware vorgeführt. Projektbewertung: 20/20.'],
+    ['#proj1-cap-sch','Proteus-Schaltplan — LED-Controller für Reaktionszeittraining'],
+    ['#proj1-cap-3d','3D-Platinenmodell — Ziehen zum Drehen · Scrollen zum Zoomen'],
+    ['#contact .section-tag','Kontakt'], ['#contact .section-heading','Kontakt aufnehmen'],
+    ['#contact .contact-card > p','Ich freue mich über Angebote für Praktika, technische Tätigkeiten und Forschungskooperationen in der Elektronik und bei eingebetteten Systemen.'],
+    ['.btn-primary[href^="mailto"]','✉ E-Mail senden'],
+    ['.footer-copy','Elektrotechnik-Absolvent · Teheran, Iran · 2026'],
+    ['.footer-updated','Lebenslauf aktualisiert: Dezember 2026']
+  ];
+  const nav = {'#about':'Über mich','#experience':'Berufserfahrung','#education':'Ausbildung','#skills':'Fähigkeiten',
+    '#certificates':'Zertifikate','#portfolio':'Portfolio','#projects':'Projekte','#contact':'Kontakt'};
+  // Restore supplementary translations before the previous language renderer runs.
+  let changed = [];
+  let attributes = [];
+  function remember(el) { changed.push([el, el.innerHTML]); }
+  function change(selector, value) {
+    document.querySelectorAll(selector).forEach(function (el) { remember(el); el.textContent = value; });
+  }
+  function restore() {
+    changed.forEach(function ([el, html]) { if (el.isConnected) el.innerHTML = html; });
+    changed = [];
+    attributes.forEach(function ([el, name, value]) {
+      if (!el.isConnected) return;
+      if (value === null) el.removeAttribute(name); else el.setAttribute(name, value);
+    });
+    attributes = [];
+  }
+  function attribute(selector, name, value) {
+    document.querySelectorAll(selector).forEach(function (el) {
+      attributes.push([el, name, el.getAttribute(name)]);
+      el.setAttribute(name, value);
+    });
+  }
+  function updateThemeLabels() {
+    const lang = document.documentElement.lang;
+    const light = document.documentElement.dataset.theme === 'light';
+    document.querySelectorAll('[data-theme-toggle]').forEach(function (el) {
+      const label = lang === 'de' ? (light ? 'Dunkelmodus' : 'Hellmodus') :
+        lang === 'fa' ? (light ? 'حالت تیره' : 'حالت روشن') : (light ? 'Dark mode' : 'Light mode');
+      el.textContent = label;
+      el.setAttribute('aria-label', label);
+    });
+  }
+  window.setLang = function (lang) {
+    restore();
+    previousSetLang(lang === 'de' ? 'en' : lang);
+    const root = document.documentElement;
+    root.lang = lang;
+    root.dir = lang === 'fa' ? 'rtl' : 'ltr';
+    try { localStorage.setItem('samanLang', lang); } catch (_) {}
+    document.querySelectorAll('[data-german-button]').forEach(function (el) {
+      el.classList.toggle('active', lang === 'de');
+    });
+    if (lang === 'de') {
+      ['btn-en','btn-en-m','btn-fa','btn-fa-m'].forEach(function (id) {
+        const el = document.getElementById(id); if (el) el.classList.remove('active');
+      });
+      Object.entries(germanSections).forEach(function ([id, html]) {
+        const el = document.getElementById(id); if (el) el.innerHTML = html;
+      });
+      const strength = document.getElementById('strengths'); if (strength) strength.innerHTML = strengths;
+      germanText.forEach(function ([selector, value]) { change(selector, value); });
+      Object.entries(nav).forEach(function ([href, label]) {
+        change('#mainNav .nav-links a[href="'+href+'"], #nav-mobile-menu a[href="'+href+'"]', label);
+      });
+      const certs = [['Programmiergrundlagen (Python)','Jadi Mirmirani · FaraDars · 25. März 2026'],
+        ['Python-Programmiergrundlagen','Pejman Eqbali · FaraDars · 28. März 2026']];
+      document.querySelectorAll('.cert-card').forEach(function (el, i) {
+        if (!certs[i]) return;
+        change('.cert-card:nth-child('+(i+1)+') .cert-name', certs[i][0]);
+        change('.cert-card:nth-child('+(i+1)+') .cert-meta', certs[i][1]);
+        change('.cert-card:nth-child('+(i+1)+') .cert-link', 'Zertifikat ansehen ↗');
+      });
+      change('.gallery-badge','Foto');
+      change('#email-btn','✉ E-Mail senden');
+      change('#email-toast','✓ E-Mail-Adresse kopiert!');
+      change('.contact-card p[style]','Oder direkt schreiben: samanmomenin@gmail.com');
+    }
+    if (lang === 'fa') {
+      change('.gallery-badge','عکس');
+      change('#email-toast','✓ نشانی ایمیل کپی شد!');
+      change('.contact-card p[style]','یا مستقیم ایمیل بزنید: samanmomenin@gmail.com');
+    }
+    if (lang !== 'en') {
+      const fa = lang === 'fa';
+      change('#portfolio .section-heading', fa ? 'عکاسی و فیلم‌سازی' : 'Fotografie und Videografie');
+      change('.portfolio-intro', fa ? 'گزیده‌ای از عکس‌های من.' : 'Eine Auswahl meiner Fotografien.');
+      const tags = fa ? ['Arduino UNO','Proteus Pro 8','ماتریس LED','نرم‌افزار آردوینو','سخت‌افزار'] :
+        ['Arduino UNO','Proteus Pro 8','LED-Matrix','Arduino-Software','Hardware'];
+      document.querySelectorAll('.proj-card .proj-tag').forEach(function (el, i) {
+        if (tags[i]) { remember(el); el.textContent = tags[i]; }
+      });
+      document.querySelectorAll('#portfolio .gallery-item img').forEach(function (el, i) {
+        attributes.push([el, 'alt', el.getAttribute('alt')]);
+        el.alt = (fa ? 'عکس ' : 'Foto ') + (i + 1);
+      });
+      attribute('.portrait-img','alt',fa ? 'محمد سامان مؤمنین' : 'Mohammad Saman Momenin');
+      attribute('.proj-schema-img','alt',fa ? 'شماتیک کنترلر LED در Proteus' : 'Proteus-Schaltplan des LED-Controllers');
+      attribute('model-viewer','alt',fa ? 'مدل سه‌بعدی برد مدار' : '3D-Modell der Leiterplatte');
+      attribute('#mainNav','aria-label',fa ? 'ناوبری اصلی' : 'Hauptnavigation');
+      attribute('.section-index','aria-label',fa ? 'بخش‌های صفحه' : 'Seitenabschnitte');
+      attribute('#nav-hamburger','aria-label',fa ? 'فهرست' : 'Menü');
+      attribute('#lb-close','aria-label',fa ? 'بستن' : 'Schließen');
+      attribute('#lb-prev','aria-label',fa ? 'عکس قبلی' : 'Vorheriges Foto');
+      attribute('#lb-next','aria-label',fa ? 'عکس بعدی' : 'Nächstes Foto');
+      change('model-viewer [slot="poster"] span',fa ? 'در حال بارگذاری مدل سه‌بعدی…' : '3D-Modell wird geladen…');
+    }
+    document.title = lang === 'fa' ? 'سامان مؤمنین — فارغ‌التحصیل مهندسی برق' :
+      lang === 'de' ? 'Saman Momenin — Elektrotechnik-Absolvent' : 'Saman Momenin — Electrical Engineering Graduate';
+    updateThemeLabels();
+  };
+  new MutationObserver(updateThemeLabels).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+  document.addEventListener('DOMContentLoaded', function () { window.setLang(initialLanguage); });
 })();
 
 </script>
